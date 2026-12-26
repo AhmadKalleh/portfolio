@@ -149,10 +149,6 @@
         50% { box-shadow: 0 0 90px 35px var(--orange-glow), 0 0 160px 60px var(--orange-glow2); }
         }
 
-        /* Typing animation */
-        .typed-text { border-right: 3px solid var(--orange); animation: blink 0.7s step-end infinite; }
-        @keyframes blink { 0%,100%{border-color:var(--orange);} 50%{border-color:transparent;} }
-
         /* ─── SECTION SHARED ─── */
         section { padding: 90px 7%; }
         .section-title {
@@ -188,48 +184,6 @@
         box-shadow: 0 0 14px var(--orange-glow);
         }
 
-        /* ─── SERVICES ─── */
-        #services { background: var(--bg2); }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
-
-        /* الحالة الافتراضية: برتقالي */
-        .service-card {
-        background: var(--orange);
-        border: 2px solid var(--orange);
-        border-radius: var(--radius);
-        padding: 42px 30px;
-        text-align: center;
-        cursor: pointer;
-        transition: background 1s ease, color 1s ease, transform 1s ease,
-                box-shadow 1s ease, border-color 1s ease;
-        position: relative; overflow: hidden;
-        }
-        .service-card .service-icon {
-        font-size: 2.8rem; margin-bottom: 18px;
-        color: #1a0800;
-        transition: color 0.35s ease;
-        }
-        .service-card h3 {
-        font-size: 1.3rem; font-weight: 700;
-        color: #1a0800; margin-bottom: 14px;
-        transition: color 0.35s ease;
-        }
-        .service-card p {
-        font-size: 0.88rem; color: #2a1005; line-height: 1.7;
-        transition: color 0.35s ease;
-        }
-
-        /* الحالة عند الـ hover: داكن مع border برتقالي */
-        .service-card:hover {
-        background: #1a0800;
-        border-color: var(--orange);
-        transform: translateY(-8px);
-        box-shadow: 0 0 28px var(--orange-glow), 0 12px 40px rgba(0,0,0,0.6);
-        }
-        .service-card:hover .service-icon { color: var(--orange); }
-        .service-card:hover h3 { color: var(--orange); }
-        .service-card:hover p { color: var(--text-dim); }
-
         /* ─── PROJECTS ─── */
         .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
         .project-card {
@@ -249,7 +203,7 @@
         display: flex; align-items: center; justify-content: center;
         font-size: 3.5rem;overflow: hidden;
         }
-        .project-img img { width: 100%; height: 180px; object-fit: cover;transition: transform 0.4s ease; }
+        .project-img i { color: var(--orange); transition: transform 0.4s ease; }
         .project-body { padding: 22px; }
         .project-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
         .project-body p { color: var(--text-dim); font-size: 0.87rem; line-height: 1.7; margin-bottom: 16px; }
@@ -258,7 +212,7 @@
         background: rgba(232,86,10,0.15); color: var(--orange-light);
         padding: 3px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 500;
         }
-        .project-card:hover .project-img img {
+        .project-card:hover .project-img i {
             transform: scale(1.1);
         }
         .btn-review {
@@ -275,37 +229,16 @@
 
         /* ─── CONTACT ─── */
         #contact { background: var(--bg2); }
-        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 920px; margin: 0 auto; }
-        .contact-fields { display: flex; flex-direction: column; gap: 16px; }
-        .contact-input {
-        background: transparent;
-        border: 2px solid var(--orange);
-        border-radius: 10px;
-        padding: 14px 18px;
-        color: var(--text);
-        font-family: 'Poppins', sans-serif;
-        font-size: 0.92rem;
-        outline: none;
-        transition: box-shadow 0.3s, border-color 0.3s;
+        .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+        .contact-links a {
+        display: flex; align-items: center; gap: 12px;
+        border: 2px solid var(--orange); border-radius: 10px;
+        padding: 14px 22px; color: var(--text); text-decoration: none;
+        font-size: 0.95rem; font-weight: 500;
+        transition: background 0.25s, box-shadow 0.25s;
         }
-        .contact-input:focus {
-        box-shadow: 0 0 18px var(--orange-glow);
-        border-color: var(--orange-light);
-        }
-        .contact-input::placeholder { color: var(--text-dim); }
-        textarea.contact-input { resize: none; height: 230px; }
-        .contact-right { display: flex; flex-direction: column; gap: 16px; }
-        .btn-send {
-        align-self: flex-end;
-        background: linear-gradient(135deg, var(--orange), var(--orange-light));
-        color: #fff; border: none; padding: 12px 32px;
-        border-radius: 50px; font-weight: 600; font-size: 0.95rem;
-        cursor: pointer; transition: all 0.25s;
-        }
-        .btn-send:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 28px var(--orange-glow);
-        }
+        .contact-links a:hover { background: rgba(232,86,10,0.15); box-shadow: 0 0 18px var(--orange-glow); }
+        .contact-links i { color: var(--orange); }
 
         /* ─── FOOTER ─── */
         footer {
@@ -346,7 +279,7 @@
         .social-icons { justify-content: center; }
         .hero-buttons { justify-content: center; }
         #about { flex-direction: column; text-align: center; }
-        .contact-wrapper { grid-template-columns: 1fr; }
+        .skills-grid { justify-content: center; }
         .nav-links { display: none; }
         }
 
@@ -363,13 +296,6 @@
         }
         }
 
-        /* progress bar for skills */
-        .skill-bars { margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
-        .skill-bar-item label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 6px; }
-        .skill-bar-track { background: rgba(255,255,255,0.08); border-radius: 50px; height: 7px; overflow: hidden; }
-        .skill-bar-fill {
-        height: 100%; border-radius: 50px;
-        background: linear-gradient(90deg, var(--orange), var(--orange-light));
-        width: 0; transition: width 1.2s ease;
-        }
-        .skill-bar-fill.animated { width: var(--w); }
+        /* skills grouped by layer */
+        .skill-heading { font-size: 0.95rem; font-weight: 600; margin-top: 22px; }
+        .skill-heading + .skills-grid { margin-top: 10px; }
