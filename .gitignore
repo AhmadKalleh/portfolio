@@ -1,0 +1,7 @@
+# Local brief and personal instructions
+_brief/
+CLAUDE.local.md
+.claude/
+
+# Build tools
+tools/node_modules/
