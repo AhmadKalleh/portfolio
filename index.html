@@ -48,6 +48,7 @@
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#learning">Learning</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -191,22 +192,10 @@
             <h4>Backend Developer (Volunteer)</h4>
             <p class="where">SharafAI</p>
             <ul class="points">
-              <li>Designed the database and built Laravel REST APIs for a Library Management System: OTP registration, book catalog, borrowing workflow and statistics.</li>
-              <li>Set up the backend and built authentication for a study-assistant platform in a team of five.</li>
+              <li>Designed the database and built Laravel REST APIs for a <a href="#library">Library Management System</a>: OTP registration, book catalog, borrowing workflow and statistics.</li>
+              <li>Set up the backend and built authentication for a <a href="#study-assistant">study-assistant platform</a> in a team of five.</li>
             </ul>
             <ul class="tags"><li>Laravel</li><li>MySQL</li><li>REST API</li><li>Sanctum</li></ul>
-          </li>
-        </ol>
-        <h3 class="reveal"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#award"/></svg> Certificates and badges</h3>
-        <ol class="timeline reveal">
-          <li>
-            <p class="when">Jul 2026</p>
-            <h4>Certificate of Participation</h4>
-            <p class="where">SharafAI, Library Management System</p>
-          </li>
-          <li>
-            <p class="when">SQL</p>
-            <h4>LeetCode SQL Badge</h4>
           </li>
         </ol>
       </div>
@@ -219,28 +208,85 @@
             <p class="where">Faculty of Information Technology Engineering, Damascus University</p>
             <ul class="points">
               <li>Focus: backend development, software architecture, distributed systems and databases.</li>
+              <li>University project: a <a href="#e-commerce">distributed e&#8288;-&#8288;commerce platform</a>, built in a team of two.</li>
             </ul>
-          </li>
-        </ol>
-        <h3 class="reveal"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Training</h3>
-        <ol class="timeline reveal">
-          <li>
-            <p class="when">2023 to 2026</p>
-            <h4>21 completed courses</h4>
-            <p class="where">ProgrammingAdvices</p>
-            <ul class="points">
-              <li>SQL, T-SQL, ADO.NET and EF Core; C#, OOP and SOLID; data structures and algorithms; RESTful APIs; Git and GitHub.</li>
-            </ul>
-          </li>
-          <li>
-            <p class="when">Independent study</p>
-            <h4>ASP.NET Core 10 Web API, Laravel, Docker and CI/CD</h4>
-            <ul class="points">
-              <li>17 hands-on Docker and CI/CD tasks, including automated deployment with rollback.</li>
-            </ul>
+            <ul class="tags"><li>Architecture</li><li>Distributed systems</li><li>Databases</li></ul>
           </li>
         </ol>
       </div>
+    </div>
+  </section>
+
+  <!-- ───────── Learning (courses and dates: certificates in the My_Certificate repository) ───────── -->
+  <section class="section wrap" id="learning" aria-labelledby="learning-title">
+    <div class="section-head reveal">
+      <p class="route" aria-hidden="true"><b>GET</b> /learning <i>200</i></p>
+      <h2 id="learning-title">Learning path</h2>
+      <p>From algorithms in C++ to distributed systems: what I studied each year, and what I built in the same year.</p>
+    </div>
+    <ol class="years">
+      <li class="year reveal">
+        <p class="year-number">2023</p>
+        <h3>Programming foundations</h3>
+        <ul class="courses">
+          <li>Algorithms and problem solving, levels 2 to 4</li>
+          <li>C++ level 2</li>
+          <li>OOP concepts</li>
+        </ul>
+      </li>
+      <li class="year reveal" style="--i:1">
+        <p class="year-number">2024</p>
+        <h3>Objects, C# and SQL</h3>
+        <ul class="courses">
+          <li>OOP applications, then OOP in C#</li>
+          <li>C# level 1</li>
+          <li>Data structures level 1</li>
+          <li>Algorithms level 5</li>
+          <li>Databases level 1: SQL</li>
+        </ul>
+        <p class="built"><b>Built</b> <a href="https://github.com/AhmadKalleh/Bank-System-Management">Bank system in C++</a>, <a href="#calculator">Calculator</a>, <a href="#islamic-app">Islamic App</a></p>
+      </li>
+      <li class="year reveal" style="--i:2">
+        <p class="year-number">2025</p>
+        <h3>Databases and layers</h3>
+        <ul class="courses">
+          <li>SQL projects and practice</li>
+          <li>C# and databases with ADO.NET</li>
+          <li>Databases level 2: T-SQL</li>
+        </ul>
+        <p class="built"><b>Built</b> <a href="#dvld">DVLD, a 3-tier system</a></p>
+      </li>
+      <li class="year reveal" style="--i:3">
+        <p class="year-number">2026</p>
+        <h3>APIs and distributed systems</h3>
+        <ul class="courses">
+          <li>C# level 2</li>
+          <li>Data structures level 2 in C#</li>
+          <li>RESTful APIs, Git and GitHub</li>
+          <li>SOLID principles</li>
+          <li>Entity Framework Core</li>
+        </ul>
+        <p class="built"><b>Built</b> <a href="#library">Library API</a>, <a href="#car-rental">Car rental API</a>, <a href="#e-commerce">E&#8288;-&#8288;Commerce platform</a></p>
+      </li>
+    </ol>
+    <div class="study">
+      <article class="card reveal" id="self-study">
+        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Self-study</h3>
+        <ul class="points">
+          <li><b>Docker and CI/CD:</b> 17 hands-on tasks, including automated deployment with rollback.</li>
+          <li><b>ASP.NET Core 10 Web API:</b> building APIs with C#.</li>
+          <li><b>Laravel:</b> the framework of the four APIs on this page.</li>
+        </ul>
+      </article>
+      <article class="card reveal" style="--i:1">
+        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#award"/></svg> Certificates and badges</h3>
+        <ul class="points">
+          <li><b>ProgrammingAdvices:</b> 21 completed courses, 2023 to 2026.</li>
+          <li><b>SharafAI:</b> certificate of participation, Library Management System, July 2026.</li>
+          <li><b>LeetCode:</b> SQL badge.</li>
+        </ul>
+        <a class="button" href="https://github.com/AhmadKalleh/My_Certificate"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg> See the certificates</a>
+      </article>
     </div>
   </section>
 
