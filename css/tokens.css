@@ -1,0 +1,88 @@
+/* Fonts: Red Hat family, SIL Open Font License (assets/fonts/OFL.txt) */
+@font-face {
+  font-family: 'Red Hat Display';
+  src: url('../assets/fonts/red-hat-display.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url('../assets/fonts/red-hat-text.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Mono';
+  src: url('../assets/fonts/red-hat-mono.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* Every colour, size and speed of the site is defined here once. */
+:root {
+  color-scheme: dark;
+
+  --bg: #06110e;
+  --panel: #0b1a16;
+  --surface: rgba(172, 255, 219, 0.045);
+  --surface-strong: rgba(172, 255, 219, 0.085);
+  --border: rgba(172, 255, 219, 0.12);
+  --border-strong: rgba(172, 255, 219, 0.28);
+
+  --text: #eef8f3;
+  --muted: #a7bfb6;
+  --mint: #43e0a4;
+  --gold: #f5c65d;
+  --fault: #ff8585;
+  --on-accent: #04150f;
+
+  --fill: linear-gradient(100deg, #43e0a4, #f5c65d);
+  --text-fill: linear-gradient(100deg, #43e0a4 10%, #f5c65d 90%);
+
+  --orb-1: rgba(22, 150, 108, 0.4);
+  --orb-2: rgba(180, 122, 22, 0.28);
+  --orb-3: rgba(14, 116, 124, 0.42);
+  --grid-line: rgba(172, 255, 219, 0.035);
+  --glow: rgba(67, 224, 164, 0.15);
+  --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.75);
+
+  --font-display: 'Red Hat Display', system-ui, sans-serif;
+  --font-text: 'Red Hat Text', system-ui, sans-serif;
+  --font-mono: 'Red Hat Mono', ui-monospace, monospace;
+
+  --width: 72rem;
+  --edge: clamp(1.15rem, 4vw, 2.5rem);
+  --section: clamp(3.25rem, 6.5vw, 5.25rem);
+  --radius: 1.25rem;
+  --radius-small: 0.75rem;
+
+  --smooth: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --fast: 200ms;
+  --slow: 700ms;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f2f8f5;
+  --panel: #ffffff;
+  --surface: rgba(255, 255, 255, 0.76);
+  --surface-strong: rgba(10, 84, 62, 0.08);
+  --border: rgba(10, 70, 52, 0.14);
+  --border-strong: rgba(10, 70, 52, 0.34);
+
+  --text: #0a211a;
+  --muted: #48625a;
+  --mint: #08704f;
+  --gold: #875700;
+  --fault: #b4232f;
+
+  --text-fill: linear-gradient(100deg, #08704f 10%, #9a6400 90%);
+
+  --orb-1: rgba(67, 224, 164, 0.34);
+  --orb-2: rgba(245, 198, 93, 0.32);
+  --orb-3: rgba(86, 200, 205, 0.26);
+  --grid-line: rgba(10, 70, 52, 0.045);
+  --glow: rgba(67, 224, 164, 0.24);
+  --shadow: 0 24px 50px -32px rgba(10, 70, 52, 0.45);
+}

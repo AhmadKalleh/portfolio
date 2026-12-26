@@ -1,0 +1,130 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html { scroll-padding-top: 6.5rem; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.7 var(--font-text);
+  transition: background-color 400ms, color 400ms;
+}
+
+main { overflow-x: clip; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
+h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+img, svg { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 0.5rem; }
+::selection { background: var(--mint); color: var(--on-accent); }
+
+.wrap { width: min(100% - 2 * var(--edge), var(--width)); margin-inline: auto; }
+.icon { width: 1.2em; height: 1.2em; flex: none; }
+.mono { font-family: var(--font-mono); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 60; padding: 0.7rem 1.1rem; background: var(--mint); color: var(--on-accent); border-radius: var(--radius-small); font-weight: 700; }
+.skip:focus { top: 1rem; }
+
+/* ───────── Buttons ───────── */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3rem; padding: 0.65rem 1.4rem;
+  border: 1px solid var(--border-strong); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font-weight: 700; line-height: 1.2; text-decoration: none;
+  transition: transform var(--fast) var(--smooth), background-color var(--fast), border-color var(--fast), box-shadow 300ms;
+}
+.button:hover { transform: translateY(-2px); background: var(--surface-strong); border-color: var(--mint); }
+.button:active { transform: translateY(0) scale(0.98); }
+.button .icon { transition: transform 300ms var(--smooth); }
+.button:hover .icon-move { transform: translateX(4px); }
+.button.primary { border-color: transparent; background: var(--fill); color: var(--on-accent); box-shadow: 0 12px 30px -14px rgba(67, 224, 164, 0.65); }
+.button.primary:hover { background: var(--fill); box-shadow: 0 18px 38px -14px rgba(67, 224, 164, 0.85); }
+
+/* ───────── Cards and tags ───────── */
+.card {
+  position: relative; isolation: isolate;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface);
+}
+/* A soft light that follows the pointer (main.js sets --mx and --my). Touch screens skip it. */
+@media (hover: hover) {
+  .card::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 70%);
+    opacity: 0; transition: opacity 400ms; pointer-events: none;
+  }
+  .card:hover::before { opacity: 1; }
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.tags li {
+  padding: 0.2rem 0.65rem; border: 1px solid var(--border); border-radius: 0.5rem;
+  background: var(--surface); color: var(--muted); font: 500 0.84rem/1.5 var(--font-mono);
+}
+
+/* ───────── Background ───────── */
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.orb { position: absolute; width: 74rem; aspect-ratio: 1; border-radius: 50%; will-change: transform; }
+.orb:nth-child(1) { left: -32rem; top: -34rem; background: radial-gradient(closest-side, var(--orb-1), transparent); animation: drift-1 34s ease-in-out infinite alternate; }
+.orb:nth-child(2) { right: -34rem; top: 6rem; background: radial-gradient(closest-side, var(--orb-2), transparent); animation: drift-2 40s ease-in-out infinite alternate; }
+.orb:nth-child(3) { left: 14%; bottom: -46rem; background: radial-gradient(closest-side, var(--orb-3), transparent); animation: drift-3 46s ease-in-out infinite alternate; }
+.backdrop::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% 4.5rem,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 4.5rem 100%;
+  mask-image: radial-gradient(75% 65% at 50% 25%, #000, transparent);
+}
+@keyframes drift-1 { to { transform: translate3d(16rem, 12rem, 0) scale(1.12); } }
+@keyframes drift-2 { to { transform: translate3d(-14rem, 10rem, 0) scale(0.92); } }
+@keyframes drift-3 { to { transform: translate3d(12rem, -9rem, 0) scale(1.1); } }
+
+/* ───────── Reveal on scroll (only when JavaScript runs) ───────── */
+.js .reveal { opacity: 0; transform: translate3d(0, 1.6rem, 0); }
+.js .reveal.seen {
+  opacity: 1; transform: none;
+  transition: opacity var(--slow) var(--smooth), transform var(--slow) var(--smooth);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* The hero enters by itself on load, without waiting for JavaScript. */
+.enter { animation: enter 900ms var(--smooth) calc(var(--i, 0) * 90ms) backwards; }
+@keyframes enter { from { opacity: 0; transform: translate3d(0, 1.6rem, 0); } }
+
+/* ───────── Motion switch ───────── */
+[data-motion='off'] *, [data-motion='off'] *::before, [data-motion='off'] *::after { animation-play-state: paused !important; }
+[data-motion='off'] .enter { animation: none; }
+/* Moving parts rest while they are off screen (main.js adds "visible"). */
+.js .moving:not(.visible) * { animation-play-state: paused; }
+
+@media (max-width: 860px) {
+  /* Phones get the same colours as one still picture instead of moving layers. */
+  .orb { display: none; }
+  .backdrop {
+    background:
+      radial-gradient(23rem circle at -1rem 5rem, var(--orb-1), transparent),
+      radial-gradient(23rem circle at calc(100% + 5rem) 62%, var(--orb-2), transparent),
+      radial-gradient(23rem circle at 11rem calc(100% + 7rem), var(--orb-3), transparent);
+  }
+  .backdrop::after { mask-image: none; }
+  .js .reveal { transform: none; }
+  .js .reveal.seen { transition: opacity 450ms ease-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+@media print {
+  .backdrop, .site-header, .progress, .filters { display: none; }
+  .js .reveal { opacity: 1; transform: none; }
+}
