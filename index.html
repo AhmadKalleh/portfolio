@@ -10,6 +10,16 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/sections.css">
+  <script>
+    // Runs before the page is drawn, so the saved theme never flashes.
+    document.documentElement.classList.add('js');
+    try {
+      const saved = localStorage;
+      if (saved.getItem('theme')) document.documentElement.dataset.theme = saved.getItem('theme');
+      if (saved.getItem('motion')) document.documentElement.dataset.motion = saved.getItem('motion');
+    } catch { /* storage is blocked: keep the defaults */ }
+  </script>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -324,6 +334,7 @@
         <p>I am looking to grow in a team that cares about reliable, well-designed products.</p>
         <div class="actions">
           <a class="button primary" href="mailto:ahmadhkalleh@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg> Send an email</a>
+          <button class="button" type="button" id="copy-email" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg> <span aria-live="polite">Copy email</span></button>
         </div>
       </div>
     </div>
