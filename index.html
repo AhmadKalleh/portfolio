@@ -255,6 +255,26 @@
         <ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Redis</li><li>RabbitMQ</li><li>gRPC</li><li>Nginx</li><li>Docker</li></ul>
         <a class="button" href="https://github.com/AhmadKalleh/Distributed_Real_Time_E-Commerce_Platform"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg> View the code</a>
       </div>
+
+      <figure class="replay moving" id="replay" data-phase="before">
+        <h4>What happens when a server stops?</h4>
+        <div class="replay-map">
+          <div class="balancer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#nginx"/></svg> Nginx</div>
+          <div class="wires"><svg viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+            <path class="wire-1" d="M0 150C55 150 45 44 100 44"/><path class="flow flow-1" d="M0 150C55 150 45 44 100 44"/>
+            <path class="wire-2" d="M0 150H100"/><path class="flow flow-2" d="M0 150H100"/>
+            <path class="wire-3" d="M0 150C55 150 45 256 100 256"/><path class="flow flow-3" d="M0 150C55 150 45 256 100 256"/>
+          </svg></div>
+          <div class="servers">
+            <div class="server" style="--share:34"><p><span>Server 1</span> <strong>34%</strong></p><div class="meter"><span></span></div></div>
+            <div class="server" style="--share:33"><p><span>Server 2<em></em></span> <strong>33%</strong></p><div class="meter"><span></span></div></div>
+            <div class="server" style="--share:33"><p><span>Server 3</span> <strong>33%</strong></p><div class="meter"><span></span></div></div>
+          </div>
+        </div>
+        <button class="button primary" type="button">Stop server 2</button>
+        <p class="replay-status" aria-live="polite">All three servers are running. Nginx gives each one about a third of the requests.</p>
+        <figcaption>Replay of a k6 load test on my local machine, one of three API replicas stopped. University project, team of two.</figcaption>
+      </figure>
     </article>
 
     <div class="filters reveal" role="group" aria-label="Filter projects">

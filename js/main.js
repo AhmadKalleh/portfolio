@@ -1,6 +1,7 @@
 // Behaviour of the page. Without this file everything is still readable;
 // this only adds movement, the theme switch, the menu and the project filter.
 
+import { setUpReplay } from './replay.js';
 
 const root = document.documentElement;
 const $ = (selector) => document.querySelector(selector);
@@ -196,3 +197,5 @@ if (navigator.clipboard) {
     setTimeout(() => { text.textContent = 'Copy email'; }, 2500);
   });
 }
+
+setUpReplay($('#replay'));
