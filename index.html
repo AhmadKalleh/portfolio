@@ -141,38 +141,74 @@
     <div class="section-head reveal">
       <p class="route" aria-hidden="true"><b>GET</b> /skills <i>200</i></p>
       <h2 id="skills-title">Technical skills</h2>
-      <p>Grouped the way a backend is built: from the API down to the data, and out to delivery.</p>
+      <p>What I work with, and where each part shows up in my projects.</p>
     </div>
     <div class="skills">
       <article class="skill card reveal">
         <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code"/></svg> API</h3>
         <p>Endpoints, authentication and communication between services.</p>
-        <ul class="pills"><li>C#</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#php"/></svg> PHP</li><li>ASP.NET Core Web API</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#laravel"/></svg> Laravel</li><li>REST</li><li>gRPC</li><li>WebSockets</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#jsonwebtokens"/></svg> JWT</li><li>Sanctum</li></ul>
+        <ul class="pills"><li>C#</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#php"/></svg> PHP</li><li>ASP.NET Core Web API</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#laravel"/></svg> Laravel</li><li>REST</li><li>gRPC</li><li>WebSockets</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#jsonwebtokens"/></svg> JWT</li><li>Sanctum</li><li>Payment integration (test mode)</li></ul>
+        <h4>In my projects</h4>
+        <ul class="proof">
+          <li>30 endpoints with separate reader and admin access <a href="#library">Library</a></li>
+          <li>JWT login with a rate limit, and access policies for orders, products and notifications <a href="#e-commerce">E&#8288;-&#8288;Commerce</a></li>
+          <li>Booking, coupons, Google sign-in and live notifications <a href="#car-rental">Car rental</a></li>
+        </ul>
       </article>
       <article class="skill card reveal" style="--i:1">
         <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#database"/></svg> Data</h3>
         <p>Database design, queries and data access.</p>
-        <ul class="pills"><li>SQL (T-SQL)</li><li>SQL Server</li><li>MySQL</li><li>Oracle</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mongodb"/></svg> MongoDB</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#redis"/></svg> Redis</li><li>Entity Framework Core</li><li>ADO.NET</li><li>Database design</li></ul>
-      </article>
-      <article class="skill card reveal" style="--i:2">
-        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#network"/></svg> Distributed systems</h3>
-        <p>Keeping a system working when one part of it is slow or down.</p>
-        <ul class="pills"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rabbitmq"/></svg> RabbitMQ</li><li>Caching</li><li>Load balancing</li><li>Replication</li><li>Concurrency</li></ul>
+        <ul class="pills"><li>SQL (T-SQL)</li><li>SQL Server</li><li>MySQL</li><li>Oracle</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mongodb"/></svg> MongoDB</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#redis"/></svg> Redis</li><li>Entity Framework Core</li><li>LINQ</li><li>ADO.NET</li><li>Transactions</li><li>Database design</li></ul>
+        <h4>In my projects</h4>
+        <ul class="proof">
+          <li>Reads go to a MySQL replica, except for 5 seconds after a user writes <a href="#e-commerce">E&#8288;-&#8288;Commerce</a></li>
+          <li>14 SQL Server tables used through ADO.NET with parameterized queries <a href="#dvld">DVLD</a></li>
+          <li>The database for books, categories, users and borrow requests <a href="#library">Library</a></li>
+        </ul>
       </article>
       <article class="skill card reveal">
-        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"/></svg> Design</h3>
-        <p>Structure that stays readable as the code grows.</p>
-        <ul class="pills"><li>OOP</li><li>SOLID</li><li>Dependency injection</li><li>Design patterns</li><li>Clean Architecture</li><li>Data structures and algorithms</li></ul>
+        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#network"/></svg> Distributed systems</h3>
+        <p>Keeping a system working when one part of it is slow or down.</p>
+        <ul class="pills"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rabbitmq"/></svg> RabbitMQ</li><li>Asynchronous messaging</li><li>Caching</li><li>Load balancing</li><li>Replication</li><li>Concurrency</li></ul>
+        <h4>In my projects</h4>
+        <ul class="proof">
+          <li>Nginx shares requests between three servers and skips one that stops <a href="#e-commerce">E&#8288;-&#8288;Commerce</a></li>
+          <li>Messages wait in MySQL while RabbitMQ is down, then go out oldest first <a href="#e-commerce">E&#8288;-&#8288;Commerce</a></li>
+          <li>Stock is reserved in a separate service over gRPC <a href="#e-commerce">E&#8288;-&#8288;Commerce</a></li>
+        </ul>
       </article>
       <article class="skill card reveal" style="--i:1">
+        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"/></svg> Design</h3>
+        <p>Structure that stays readable as the code grows.</p>
+        <ul class="pills"><li>OOP</li><li>SOLID</li><li>MVC</li><li>Dependency injection</li><li>Design patterns</li><li>Clean Architecture</li><li>Modular monolith</li><li>Data structures and algorithms</li></ul>
+        <h4>In my projects</h4>
+        <ul class="proof">
+          <li>4 modules, each split into domain, application, infrastructure and presentation <a href="#e-commerce">E&#8288;-&#8288;Commerce</a></li>
+          <li>The Decorator, Repository and Observer patterns, in working code <a href="#e-commerce">E&#8288;-&#8288;Commerce</a></li>
+          <li>Three tiers: forms, 14 business classes and 15 data access classes <a href="#dvld">DVLD</a></li>
+        </ul>
+      </article>
+      <article class="skill card reveal">
         <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#infinity"/></svg> DevOps</h3>
         <p>Packaging, delivery and monitoring.</p>
-        <ul class="pills"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#docker"/></svg> Docker</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#docker"/></svg> Docker Compose</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#githubactions"/></svg> GitHub Actions</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linux"/></svg> Linux</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#nginx"/></svg> Nginx</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#prometheus"/></svg> Prometheus</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#grafana"/></svg> Grafana</li></ul>
+        <ul class="pills"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#docker"/></svg> Docker</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#docker"/></svg> Docker Compose</li><li>CI/CD</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#githubactions"/></svg> GitHub Actions</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linux"/></svg> Linux</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#nginx"/></svg> Nginx</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#prometheus"/></svg> Prometheus</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#grafana"/></svg> Grafana</li></ul>
+        <h4>In my projects</h4>
+        <ul class="proof">
+          <li>One Docker Compose file starts the API, databases, queue and monitoring <a href="#e-commerce">E&#8288;-&#8288;Commerce</a></li>
+          <li>Alerts for server errors, a growing queue or a stopped worker <a href="#e-commerce">E&#8288;-&#8288;Commerce</a></li>
+          <li>17 hands-on tasks, up to automated deployment with rollback <a href="#self-study">Self-study</a></li>
+        </ul>
       </article>
-      <article class="skill card reveal" style="--i:2">
+      <article class="skill card reveal" style="--i:1">
         <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flask"/></svg> Testing and teamwork</h3>
         <p>Checking the work, and sharing it with others.</p>
         <ul class="pills"><li>xUnit</li><li>PHPUnit</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#k6"/></svg> k6</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#postman"/></svg> Postman</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#git"/></svg> Git</li><li>Pull requests</li><li>Code review</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#jira"/></svg> Jira</li><li>Scrum</li></ul>
+        <h4>In my projects</h4>
+        <ul class="proof">
+          <li>46 PHPUnit feature tests: login, permissions, orders, products and email <a href="#e-commerce">E&#8288;-&#8288;Commerce</a></li>
+          <li>A k6 load test that stops a server on purpose <a href="#e-commerce">E&#8288;-&#8288;Commerce</a></li>
+          <li>Backend setup and authentication in a team of five <a href="#study-assistant">Study assistant</a></li>
+        </ul>
       </article>
     </div>
   </section>
