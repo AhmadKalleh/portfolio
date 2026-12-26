@@ -2,6 +2,7 @@
 // this only adds movement, the theme switch, the menu and the project filter.
 
 import { setUpReplay } from './replay.js';
+import { setUpGitHub } from './github.js';
 
 const root = document.documentElement;
 const $ = (selector) => document.querySelector(selector);
@@ -199,3 +200,4 @@ if (navigator.clipboard) {
 }
 
 setUpReplay($('#replay'));
+setUpGitHub($('#github'));
