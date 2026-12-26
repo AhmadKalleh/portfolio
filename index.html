@@ -1,258 +1,340 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ahmad Kalleh | Junior Backend Developer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Junior backend developer building APIs with C#, ASP.NET Core, PHP and Laravel. Software Engineering student at Damascus University.">
+  <link rel="preload" href="assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<div class="progress" aria-hidden="true"></div>
 
-<!-- ═══ NAVBAR ═══ -->
-<nav id="navbar">
-  <a class="logo" href="#home">Ahmad <span>Kalleh</span></a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="#contact" class="btn-nav">Contact Me</a>
-  <div class="hamburger" id="hamburger">
-    <span></span><span></span><span></span>
-  </div>
-</nav>
-
-<!-- ═══ HOME ═══ -->
-<section id="home">
-  <div class="hero-text fade-in">
-    <h1>Hi, It's <span>Ahmad</span></h1>
-    <h2>I'm a <span>Junior Backend Developer</span></h2>
-    <p>I build APIs with C#, ASP.NET Core, PHP and Laravel, and I care about how they behave when things go wrong. Software Engineering student at Damascus University, 2022 to 2027 (expected).</p>
-    <div class="social-icons">
-      <a href="https://github.com/AhmadKalleh" target="_blank"><i class="fab fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/ahmad-kalleh-439221396" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-      <a href="mailto:ahmadhkalleh@gmail.com"><i class="fas fa-envelope"></i></a>
-      <a href="tel:+963930028709"><i class="fas fa-phone"></i></a>
-    </div>
-    <div class="hero-buttons">
-      <a href="#projects" class="btn-primary">View Projects</a>
-      <a href="#contact" class="btn-outline">Contact</a>
+<header class="site-header wrap" id="top">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Ahmad Kalleh, top of page">
+      <span class="brand-mark" aria-hidden="true">AK</span>
+      <span class="brand-name">Ahmad Kalleh</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" type="button" id="motion-button" aria-label="Pause background motion" title="Pause or play motion"><svg class="icon icon-pause" aria-hidden="true"><use href="assets/icons.svg#pause"/></svg><svg class="icon icon-play" aria-hidden="true"><use href="assets/icons.svg#play"/></svg></button>
+      <button class="tool" type="button" id="theme-button" aria-label="Switch to light theme" title="Light or dark theme"><svg class="icon icon-sun" aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><svg class="icon icon-moon" aria-hidden="true"><use href="assets/icons.svg#moon"/></svg></button>
+      <button class="tool" type="button" id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon icon-menu" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
     </div>
   </div>
-  <div class="hero-image fade-in" style="transition-delay:0.2s">
-    <div class="glow-circle">
-      <img src="images/My-Photo.webp" alt="Ahmad Kalleh" />
-    </div>
-  </div>
-</section>
+</header>
 
-<!-- ═══ ABOUT ═══ -->
-<section id="about">
-  <div class="about-img fade-in">
-    <div class="glow-circle">
-      <img src="images/My-Photo.webp" alt="Ahmad Kalleh" />
-    </div>
-  </div>
-  <div class="about-content fade-in" style="transition-delay:0.15s">
-    <h2>About <span>Me</span></h2>
-    <p>I'm Ahmad Kalleh, a junior backend developer and Software Engineering student at Damascus University (2022 to 2027, expected). I build APIs with C#, ASP.NET Core, PHP and Laravel.</p>
-    <p>From April to July 2026 I was a volunteer backend developer at <strong style="color:var(--orange)">SharafAI</strong>. I designed the database and built Laravel REST APIs for a Library Management System, and I set up the backend and built authentication for a study-assistant platform in a team of five.</p>
+<main id="main">
 
-    <h3 class="skill-heading">API</h3>
-    <div class="skills-grid">
-      <span class="skill-tag">C#</span>
-      <span class="skill-tag">PHP</span>
-      <span class="skill-tag">ASP.NET Core Web API</span>
-      <span class="skill-tag">Laravel</span>
-      <span class="skill-tag">REST</span>
-      <span class="skill-tag">gRPC</span>
-      <span class="skill-tag">WebSockets</span>
-    </div>
-    <h3 class="skill-heading">Data</h3>
-    <div class="skills-grid">
-      <span class="skill-tag">SQL (T-SQL)</span>
-      <span class="skill-tag">SQL Server</span>
-      <span class="skill-tag">MySQL</span>
-      <span class="skill-tag">Redis</span>
-      <span class="skill-tag">Entity Framework Core</span>
-      <span class="skill-tag">Database design</span>
-    </div>
-    <h3 class="skill-heading">Distributed systems and delivery</h3>
-    <div class="skills-grid">
-      <span class="skill-tag">RabbitMQ</span>
-      <span class="skill-tag">Caching</span>
-      <span class="skill-tag">Load balancing</span>
-      <span class="skill-tag">Docker</span>
-      <span class="skill-tag">Nginx</span>
-      <span class="skill-tag">GitHub Actions</span>
-      <span class="skill-tag">Git</span>
-    </div>
-    <div style="margin-top:28px">
-      <a href="#projects" class="btn-primary">View Projects</a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PROJECTS ═══ -->
-<section id="projects">
-  <h2 class="section-title">My <span>Projects</span></h2>
-  <div class="projects-grid">
-
-    <div class="project-card fade-in">
-      <div class="project-img">
-        <i class="fas fa-car" aria-hidden="true"></i>
-      </div>
-      <div class="project-body">
-        <h3>Car Rental Platform</h3>
-        <p>Team project. A Laravel API for a peer-to-peer car rental platform: vehicle listings, search, booking, coupons, notifications and payments (Paymera, test mode).</p>
-        <div class="project-tags">
-          <span class="project-tag">Laravel</span>
-          <span class="project-tag">REST API</span>
-          <span class="project-tag">Pusher</span>
-          <span class="project-tag">Redis</span>
-          <span class="project-tag">Google sign-in</span>
-          <span class="project-tag">Team</span>
+  <!-- ───────── Hero ───────── -->
+  <section class="hero wrap" aria-labelledby="name">
+    <div class="hero-grid">
+      <div>
+        <p class="badge enter"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg> Software Engineering student, Damascus University</p>
+        <h1 id="name" class="enter" style="--i:1"><small>Hi, I'm</small> <span class="gradient-text">Ahmad Kalleh</span></h1>
+        <p class="role enter" style="--i:2">
+          <span>Junior Backend Developer</span>
+          <span class="role-slash" aria-hidden="true">/</span>
+          <span class="roller" aria-hidden="true">
+            <span class="on">C# and ASP.NET Core</span>
+            <span>PHP and Laravel</span>
+            <span>SQL Server and MySQL</span>
+            <span>RabbitMQ and Redis</span>
+            <span>Docker and Nginx</span>
+          </span>
+        </p>
+        <p class="lead enter" style="--i:3">I build APIs with C#, ASP.NET Core, PHP and Laravel, and I care about how they behave when things go wrong.</p>
+        <div class="actions enter" style="--i:4">
+          <a class="button primary" href="#projects">View projects <svg class="icon icon-move" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+          <a class="button" href="#contact">Get in touch</a>
         </div>
-        <a href="https://github.com/AhmadKalleh/Intelligent-Peer-to-Peer-Car-Rental-Platform" target="_blank" class="btn-review">Review Project</a>
+        <div class="socials enter" style="--i:5">
+          <a href="https://github.com/AhmadKalleh"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg> GitHub</a>
+          <a href="https://www.linkedin.com/in/ahmad-kalleh-439221396"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"/></svg> LinkedIn</a>
+          <a href="mailto:ahmadhkalleh@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg> Email</a>
+        </div>
+      </div>
+
+      <div class="portrait moving enter" style="--i:2">
+        <div class="portrait-glow"></div>
+        <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="assets/images/ahmad-kalleh.webp" width="640" height="640" alt="Portrait of Ahmad Kalleh" fetchpriority="high">
+        <div class="ring" aria-hidden="true"></div>
+        <span class="chip" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code"/></svg> .NET</span>
+        <span class="chip" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#laravel"/></svg> Laravel</span>
+        <span class="chip" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#database"/></svg> SQL</span>
       </div>
     </div>
 
-    <div class="project-card fade-in" style="transition-delay:0.1s">
-      <div class="project-img">
-        <i class="fas fa-book" aria-hidden="true"></i>
+    <dl class="stats card enter" style="--i:3">
+      <div><dt>Projects on this page</dt><dd class="gradient-text"><span data-count="7">7</span></dd></div>
+      <div><dt>Completed courses</dt><dd class="gradient-text"><span data-count="21">21</span></dd></div>
+      <div><dt>Load-test requests, 0 failed</dt><dd class="gradient-text"><span data-count="6752">6,752</span></dd></div>
+      <div><dt>Expected graduation</dt><dd class="gradient-text"><span>2027</span></dd></div>
+    </dl>
+  </section>
+
+  <!-- ───────── About ───────── -->
+  <section class="section wrap" id="about" aria-labelledby="about-title">
+    <div class="section-head reveal">
+      <p class="route" aria-hidden="true"><b>GET</b> /about <i>200</i></p>
+      <h2 id="about-title">About me</h2>
+    </div>
+    <div class="about">
+      <div class="about-text reveal">
+        <p>I am a backend developer who treats software as problem solving before it is code. I start by understanding the problem and its constraints, then look at the system as a whole before choosing a solution.</p>
+        <p>I value software that is simple, clear and maintainable. I use design patterns and architectural ideas when a real problem calls for them, not because they are popular, and I want to understand the reasoning and trade-offs behind each technical decision.</p>
+        <p>What interests me most is how a system behaves when things go wrong. My projects have taught me to keep an API serving requests when a server stops, to hold messages that cannot be delivered, and to protect shared data from concurrent access.</p>
+        <p>I learn by building and experimenting, and I am looking to grow in a team that cares about reliable, well-designed products.</p>
       </div>
-      <div class="project-body">
+      <aside class="facts card reveal" style="--i:1" aria-label="At a glance">
+        <h3>At a glance</h3>
+        <dl>
+          <div><dt>Role</dt><dd>Junior Backend Developer</dd></div>
+          <div><dt>Studying</dt><dd>Software Engineering, 2022 to 2027 (expected)</dd></div>
+          <div><dt>Location</dt><dd>Rif-Damascus, Syria</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:ahmadhkalleh@gmail.com">ahmadhkalleh@gmail.com</a></dd></div>
+          <div><dt>Languages</dt><dd>Arabic (native), English (intermediate)</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ───────── Skills ───────── -->
+  <section class="section wrap" id="skills" aria-labelledby="skills-title">
+    <div class="section-head reveal">
+      <p class="route" aria-hidden="true"><b>GET</b> /skills <i>200</i></p>
+      <h2 id="skills-title">Technical skills</h2>
+      <p>Grouped the way a backend is built: from the API down to the data, and out to delivery.</p>
+    </div>
+    <div class="skills">
+      <article class="skill card reveal">
+        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code"/></svg> API</h3>
+        <p>Endpoints, authentication and communication between services.</p>
+        <ul class="pills"><li>C#</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#php"/></svg> PHP</li><li>ASP.NET Core Web API</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#laravel"/></svg> Laravel</li><li>REST</li><li>gRPC</li><li>WebSockets</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#jsonwebtokens"/></svg> JWT</li><li>Sanctum</li></ul>
+      </article>
+      <article class="skill card reveal" style="--i:1">
+        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#database"/></svg> Data</h3>
+        <p>Database design, queries and data access.</p>
+        <ul class="pills"><li>SQL (T-SQL)</li><li>SQL Server</li><li>MySQL</li><li>Oracle</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mongodb"/></svg> MongoDB</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#redis"/></svg> Redis</li><li>Entity Framework Core</li><li>ADO.NET</li><li>Database design</li></ul>
+      </article>
+      <article class="skill card reveal" style="--i:2">
+        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#network"/></svg> Distributed systems</h3>
+        <p>Keeping a system working when one part of it is slow or down.</p>
+        <ul class="pills"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rabbitmq"/></svg> RabbitMQ</li><li>Caching</li><li>Load balancing</li><li>Replication</li><li>Concurrency</li></ul>
+      </article>
+      <article class="skill card reveal">
+        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"/></svg> Design</h3>
+        <p>Structure that stays readable as the code grows.</p>
+        <ul class="pills"><li>OOP</li><li>SOLID</li><li>Dependency injection</li><li>Design patterns</li><li>Clean Architecture</li><li>Data structures and algorithms</li></ul>
+      </article>
+      <article class="skill card reveal" style="--i:1">
+        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#infinity"/></svg> DevOps</h3>
+        <p>Packaging, delivery and monitoring.</p>
+        <ul class="pills"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#docker"/></svg> Docker</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#docker"/></svg> Docker Compose</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#githubactions"/></svg> GitHub Actions</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linux"/></svg> Linux</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#nginx"/></svg> Nginx</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#prometheus"/></svg> Prometheus</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#grafana"/></svg> Grafana</li></ul>
+      </article>
+      <article class="skill card reveal" style="--i:2">
+        <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flask"/></svg> Testing and teamwork</h3>
+        <p>Checking the work, and sharing it with others.</p>
+        <ul class="pills"><li>xUnit</li><li>PHPUnit</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#k6"/></svg> k6</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#postman"/></svg> Postman</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#git"/></svg> Git</li><li>Pull requests</li><li>Code review</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#jira"/></svg> Jira</li><li>Scrum</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────── Experience ───────── -->
+  <section class="section wrap" id="experience" aria-labelledby="experience-title">
+    <div class="section-head reveal">
+      <p class="route" aria-hidden="true"><b>GET</b> /experience <i>200</i></p>
+      <h2 id="experience-title">Experience and education</h2>
+    </div>
+    <div class="journey">
+      <div>
+        <h3 class="reveal"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg> Experience</h3>
+        <ol class="timeline reveal">
+          <li>
+            <p class="when">Apr 2026 to Jul 2026, remote</p>
+            <h4>Backend Developer (Volunteer)</h4>
+            <p class="where">SharafAI</p>
+            <ul class="points">
+              <li>Designed the database and built Laravel REST APIs for a Library Management System: OTP registration, book catalog, borrowing workflow and statistics.</li>
+              <li>Set up the backend and built authentication for a study-assistant platform in a team of five.</li>
+            </ul>
+            <ul class="tags"><li>Laravel</li><li>MySQL</li><li>REST API</li><li>Sanctum</li></ul>
+          </li>
+        </ol>
+        <h3 class="reveal"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#award"/></svg> Certificates and badges</h3>
+        <ol class="timeline reveal">
+          <li>
+            <p class="when">Jul 2026</p>
+            <h4>Certificate of Participation</h4>
+            <p class="where">SharafAI, Library Management System</p>
+          </li>
+          <li>
+            <p class="when">SQL</p>
+            <h4>LeetCode SQL Badge</h4>
+          </li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="reveal"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg> Education</h3>
+        <ol class="timeline reveal">
+          <li>
+            <p class="when">2022 to 2027 (expected)</p>
+            <h4>Software Engineering</h4>
+            <p class="where">Faculty of Information Technology Engineering, Damascus University</p>
+            <ul class="points">
+              <li>Focus: backend development, software architecture, distributed systems and databases.</li>
+            </ul>
+          </li>
+        </ol>
+        <h3 class="reveal"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> Training</h3>
+        <ol class="timeline reveal">
+          <li>
+            <p class="when">2023 to 2026</p>
+            <h4>21 completed courses</h4>
+            <p class="where">ProgrammingAdvices</p>
+            <ul class="points">
+              <li>SQL, T-SQL, ADO.NET and EF Core; C#, OOP and SOLID; data structures and algorithms; RESTful APIs; Git and GitHub.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="when">Independent study</p>
+            <h4>ASP.NET Core 10 Web API, Laravel, Docker and CI/CD</h4>
+            <ul class="points">
+              <li>17 hands-on Docker and CI/CD tasks, including automated deployment with rollback.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Projects ───────── -->
+  <section class="section wrap" id="projects" aria-labelledby="projects-title">
+    <div class="section-head reveal">
+      <p class="route" aria-hidden="true"><b>GET</b> /projects <i>200</i></p>
+      <h2 id="projects-title">Projects</h2>
+      <p>University, volunteer and training work. The code of every project is on GitHub.</p>
+    </div>
+
+    <article class="featured card reveal">
+      <div>
+        <p class="label">Featured project</p>
+        <h3>Distributed Real-Time E&#8288;-&#8288;Commerce Platform</h3>
+        <p class="meta">University project, 2026, team of two</p>
+        <ul class="points">
+          <li>A modular monolith with 4 modules, and a separate inventory microservice with its own database, communicating over gRPC.</li>
+          <li>Nginx load balancing across 3 API replicas. Stopping one during a local load test caused 0 failures in 6,752 requests.</li>
+          <li>Asynchronous notifications with RabbitMQ. A Decorator holds messages that fail to publish and sends them later.</li>
+          <li>Redis caching, MySQL read/write splitting, Prometheus and Grafana monitoring.</li>
+        </ul>
+        <ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Redis</li><li>RabbitMQ</li><li>gRPC</li><li>Nginx</li><li>Docker</li></ul>
+        <a class="button" href="https://github.com/AhmadKalleh/Distributed_Real_Time_E-Commerce_Platform"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg> View the code</a>
+      </div>
+    </article>
+
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="api" aria-pressed="false">Laravel APIs</button>
+      <button class="filter" type="button" data-filter="desktop" aria-pressed="false">C# desktop apps</button>
+    </div>
+    <p class="sr-only" id="filter-status" aria-live="polite"></p>
+
+    <div class="projects">
+      <article class="project card reveal" data-kind="api">
+        <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#book"/></svg></span>
         <h3>Library Management System</h3>
-        <p>Volunteer work at SharafAI. The backend of a library system: OTP registration, book catalog, borrowing workflow and statistics.</p>
-        <div class="project-tags">
-          <span class="project-tag">Laravel</span>
-          <span class="project-tag">MySQL</span>
-          <span class="project-tag">REST API</span>
-          <span class="project-tag">Team</span>
-        </div>
-        <a href="https://github.com/AhmadKalleh/Library_Management_System" target="_blank" class="btn-review">Review Project</a>
-      </div>
-    </div>
-
-    <div class="project-card fade-in" style="transition-delay:0.2s">
-      <div class="project-img">
-        <i class="fas fa-id-card" aria-hidden="true"></i>
-      </div>
-      <div class="project-body">
+        <p class="kind">Volunteer work at SharafAI</p>
+        <p class="about-project">The backend of a library system: OTP registration, book catalog, borrowing workflow and statistics.</p>
+        <ul class="tags"><li>Laravel</li><li>MySQL</li><li>REST API</li><li>Sanctum</li></ul>
+        <a class="project-link" href="https://github.com/AhmadKalleh/Library_Management_System">View code<span class="sr-only"> of the Library Management System</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
+      </article>
+      <article class="project card reveal" data-kind="api" style="--i:1">
+        <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#car"/></svg></span>
+        <h3>Car Rental Platform</h3>
+        <p class="kind">Team project</p>
+        <p class="about-project">A Laravel API for a peer-to-peer car rental platform: vehicle listings, search, booking, coupons, notifications and payments (Paymera, test mode).</p>
+        <ul class="tags"><li>Laravel</li><li>REST API</li><li>Pusher</li><li>Redis</li><li>Google sign-in</li></ul>
+        <a class="project-link" href="https://github.com/AhmadKalleh/Intelligent-Peer-to-Peer-Car-Rental-Platform">View code<span class="sr-only"> of the Car Rental Platform</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
+      </article>
+      <article class="project card reveal" data-kind="desktop" style="--i:2">
+        <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#license"/></svg></span>
         <h3>Driving and Vehicle License Department (DVLD)</h3>
-        <p>Training project (ProgrammingAdvices). A 3-tier desktop system: local and international license applications, test appointments, license detention and user management.</p>
-        <div class="project-tags">
-          <span class="project-tag">C#</span>
-          <span class="project-tag">.NET Framework</span>
-          <span class="project-tag">Windows Forms</span>
-          <span class="project-tag">SQL Server</span>
-        </div>
-        <a href="https://github.com/AhmadKalleh/Driving-License-Management" target="_blank" class="btn-review">Review Project</a>
-      </div>
-    </div>
-
-    <div class="project-card fade-in">
-      <div class="project-img">
-        <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-      </div>
-      <div class="project-body">
+        <p class="kind">Training project, ProgrammingAdvices</p>
+        <p class="about-project">A 3-tier desktop system: local and international license applications, test appointments, license detention and user management.</p>
+        <ul class="tags"><li>C#</li><li>.NET Framework</li><li>Windows Forms</li><li>SQL Server</li><li>ADO.NET</li></ul>
+        <a class="project-link" href="https://github.com/AhmadKalleh/Driving-License-Management">View code<span class="sr-only"> of the DVLD system</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
+      </article>
+      <article class="project card reveal" data-kind="api">
+        <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg></span>
         <h3>Study-Assistant Platform (Backend)</h3>
-        <p>Volunteer work at SharafAI in a team of five. I set up the backend and built authentication. The project stopped before the AI features and a frontend were built.</p>
-        <div class="project-tags">
-          <span class="project-tag">Laravel</span>
-          <span class="project-tag">Sanctum</span>
-          <span class="project-tag">REST API</span>
-          <span class="project-tag">Discontinued</span>
-        </div>
-        <a href="https://github.com/AhmadKalleh/Arabic-AI-Study-Assistant/tree/develop" target="_blank" class="btn-review">Review Project</a>
-      </div>
-    </div>
-
-    <div class="project-card fade-in" style="transition-delay:0.1s">
-      <div class="project-img">
-        <i class="fas fa-calculator" aria-hidden="true"></i>
-      </div>
-      <div class="project-body">
+        <p class="kind">Volunteer work at SharafAI, team of five</p>
+        <p class="about-project">I set up the backend and built authentication. The project stopped before the AI features and a frontend were built.</p>
+        <ul class="tags"><li>Laravel</li><li>Sanctum</li><li>REST API</li><li>Discontinued</li></ul>
+        <a class="project-link" href="https://github.com/AhmadKalleh/Arabic-AI-Study-Assistant/tree/develop">View code<span class="sr-only"> of the Study-Assistant Platform</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
+      </article>
+      <article class="project card reveal" data-kind="desktop" style="--i:1">
+        <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calculator"/></svg></span>
         <h3>Calculator</h3>
-        <p>A Windows Forms calculator that evaluates expressions with the four basic operations, decimals and nested parentheses.</p>
-        <div class="project-tags">
-          <span class="project-tag">C#</span>
-          <span class="project-tag">.NET Framework</span>
-          <span class="project-tag">Windows Forms</span>
+        <p class="kind">Windows desktop app</p>
+        <p class="about-project">Evaluates full expressions with the four basic operations, decimals and nested parentheses.</p>
+        <ul class="tags"><li>C#</li><li>.NET Framework</li><li>Windows Forms</li></ul>
+        <a class="project-link" href="https://github.com/AhmadKalleh/Calculator-Project">View code<span class="sr-only"> of the Calculator</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
+      </article>
+      <article class="project card reveal" data-kind="desktop" style="--i:2">
+        <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#crescent"/></svg></span>
+        <h3>Islamic App</h3>
+        <p class="kind">Windows desktop app</p>
+        <p class="about-project">Daily adhkar, tasbih counters, a prayer times screen and audio for six short surahs.</p>
+        <ul class="tags"><li>C#</li><li>.NET Framework</li><li>Windows Forms</li></ul>
+        <a class="project-link" href="https://github.com/AhmadKalleh/Islamic-Project">View code<span class="sr-only"> of the Islamic App</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────── Contact ───────── -->
+  <section class="section wrap" id="contact" aria-labelledby="contact-title">
+    <div class="section-head reveal">
+      <p class="route" aria-hidden="true"><b>POST</b> /contact <i>201</i></p>
+      <h2 id="contact-title">Get in touch</h2>
+    </div>
+    <div class="contact">
+      <div class="channels">
+        <a class="channel card reveal" href="mailto:ahmadhkalleh@gmail.com"><span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg></span><span><small>Email</small><strong>ahmadhkalleh@gmail.com</strong></span></a>
+        <a class="channel card reveal" style="--i:1" href="tel:+963930028709"><span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg></span><span><small>Phone</small><strong>+963 930 028 709</strong></span></a>
+        <a class="channel card reveal" style="--i:2" href="https://www.linkedin.com/in/ahmad-kalleh-439221396"><span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"/></svg></span><span><small>LinkedIn</small><strong>Connect with me</strong></span></a>
+        <a class="channel card reveal" style="--i:3" href="https://github.com/AhmadKalleh"><span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg></span><span><small>GitHub</small><strong>AhmadKalleh</strong></span></a>
+      </div>
+      <div class="invite card reveal" style="--i:1">
+        <h3>Let's build something reliable.</h3>
+        <p>I am looking to grow in a team that cares about reliable, well-designed products.</p>
+        <div class="actions">
+          <a class="button primary" href="mailto:ahmadhkalleh@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg> Send an email</a>
         </div>
-        <a href="https://github.com/AhmadKalleh/Calculator-Project" target="_blank" class="btn-review">Review Project</a>
       </div>
     </div>
+  </section>
+</main>
 
-    <div class="project-card fade-in" style="transition-delay:0.2s">
-      <div class="project-img">
-        <i class="fas fa-mosque" aria-hidden="true"></i>
-      </div>
-      <div class="project-body">
-        <h3>Islamic Application</h3>
-        <p>A Windows Forms desktop app with daily adhkar, tasbih counters, a prayer times screen and audio for six short surahs.</p>
-        <div class="project-tags">
-          <span class="project-tag">C#</span>
-          <span class="project-tag">.NET Framework</span>
-          <span class="project-tag">Windows Forms</span>
-        </div>
-        <a href="https://github.com/AhmadKalleh/Islamic-Project" target="_blank" class="btn-review">Review Project</a>
-      </div>
-    </div>
-
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© Ahmad Kalleh</p>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up"/></svg></a>
   </div>
-</section>
-
-<!-- ═══ CONTACT ═══ -->
-<section id="contact">
-  <h2 class="section-title">Contact <span>Me</span></h2>
-  <div class="contact-links fade-in">
-    <a href="mailto:ahmadhkalleh@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> ahmadhkalleh@gmail.com</a>
-    <a href="tel:+963930028709"><i class="fas fa-phone" aria-hidden="true"></i> +963 930028709</a>
-    <a href="https://www.linkedin.com/in/ahmad-kalleh-439221396" target="_blank"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
-    <a href="https://github.com/AhmadKalleh" target="_blank"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-  </div>
-</section>
-
-<!-- ═══ FOOTER ═══ -->
-<footer>
-  <div class="footer-social">
-    <a href="https://github.com/AhmadKalleh" target="_blank"><i class="fab fa-github"></i></a>
-    <a href="https://www.linkedin.com/in/ahmad-kalleh-439221396" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-    <a href="mailto:ahmadhkalleh@gmail.com"><i class="fas fa-envelope"></i></a>
-    <a href="tel:+963930028709"><i class="fas fa-phone"></i></a>
-  </div>
-  <div class="footer-links">
-    <a href="#home">Home</a>
-    <a href="#about">About Me</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <p>© Ahmad Kalleh | All Rights Reserved</p>
 </footer>
-
-<script>
-  // ── Navbar scroll effect
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
-  });
-
-  // ── Hamburger menu
-  document.getElementById('hamburger').addEventListener('click', () => {
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
-  });
-
-  // ── Scroll fade-in
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-</script>
 </body>
 </html>
