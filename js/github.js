@@ -38,10 +38,8 @@ function show(section, repositories) {
 
   const lastPush = repositories.map((repo) => repo.pushed_at).sort().at(-1);
   section.querySelector('#gh-repos').textContent = repositories.length;
-  section.querySelector('#gh-languages').textContent = languages.length;
   section.querySelector('#gh-push').textContent = new Date(lastPush)
     .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  section.querySelector('#gh-note').textContent = 'Loaded from GitHub just now.';
 }
 
 export function setUpGitHub(section) {

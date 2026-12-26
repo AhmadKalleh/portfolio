@@ -1,7 +1,7 @@
 // Behaviour of the page. Without this file everything is still readable;
 // this only adds movement, the theme switch, the menu and the project filter.
 
-import { setUpReplay } from './replay.js';
+import { setUpScenes } from './scenes.js';
 import { setUpGitHub } from './github.js';
 
 const root = document.documentElement;
@@ -23,6 +23,7 @@ function blend(change) {
 
 /* ───────── Theme and motion buttons ───────── */
 
+const scenes = setUpScenes(isStill);
 const themeButton = $('#theme-button');
 const motionButton = $('#motion-button');
 
@@ -41,6 +42,7 @@ motionButton.addEventListener('click', () => {
   root.dataset.motion = root.dataset.motion === 'off' ? 'on' : 'off';
   save('motion', root.dataset.motion);
   labelButtons();
+  scenes.wake();
 });
 
 motionButton.hidden = reducedMotion.matches;
@@ -169,18 +171,27 @@ if (matchMedia('(hover: hover)').matches) {
 const filters = $$('.filter');
 const projects = $$('.project');
 
-filters.forEach((button) => button.addEventListener('click', () => {
+function filterProjects(button, smooth) {
   const kind = button.dataset.filter;
   filters.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+  const apply = () => projects.forEach((card) => { card.hidden = kind !== 'all' && card.dataset.kind !== kind; });
+  const count = projects.filter((card) => kind === 'all' || card.dataset.kind === kind).length;
+  $('#filter-status').textContent = `${count} projects shown`;
+  if (!smooth) { apply(); return; }
   // Names let the browser move each card from its old place to its new one.
   projects.forEach((card, i) => { card.classList.add('seen'); card.style.viewTransitionName = `project-${i}`; });
-  const apply = () => projects.forEach((card) => { card.hidden = kind !== 'all' && card.dataset.kind !== kind; });
   const clean = () => projects.forEach((card) => { card.style.viewTransitionName = ''; });
   const moving = blend(apply);
   if (moving) moving.finished.finally(clean); else clean();
-  const count = projects.filter((card) => kind === 'all' || card.dataset.kind === kind).length;
-  $('#filter-status').textContent = `${count} projects shown`;
-}));
+}
+
+filters.forEach((button) => button.addEventListener('click', () => filterProjects(button, true)));
+
+// A link such as #library also works while the filter hides that project: it shows all projects first.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash.length > 1 && $(link.hash)?.hidden) filterProjects(filters[0], false);
+});
 
 /* ───────── Copy email ───────── */
 
@@ -199,5 +210,4 @@ if (navigator.clipboard) {
   });
 }
 
-setUpReplay($('#replay'));
 setUpGitHub($('#github'));

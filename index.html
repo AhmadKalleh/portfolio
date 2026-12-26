@@ -49,7 +49,6 @@
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
-      <a href="#github">GitHub</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="tools">
@@ -249,12 +248,19 @@
   <section class="section wrap" id="projects" aria-labelledby="projects-title">
     <div class="section-head reveal">
       <p class="route" aria-hidden="true"><b>GET</b> /projects <i>200</i></p>
-      <h2 id="projects-title">Projects</h2>
-      <p>University, volunteer and training work. The code of every project is on GitHub.</p>
+      <h2 id="projects-title">My projects</h2>
+      <p>University, volunteer and training work. Each drawing follows the real code: choose a step to see what the system does.</p>
     </div>
 
-    <article class="featured card reveal">
-      <div>
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="api" aria-pressed="false">Laravel APIs</button>
+      <button class="filter" type="button" data-filter="desktop" aria-pressed="false">C# desktop apps</button>
+    </div>
+    <p class="sr-only" id="filter-status" aria-live="polite"></p>
+
+    <article class="project showcase featured card reveal" id="e-commerce" data-kind="api">
+      <div class="showcase-text">
         <p class="label">Featured project</p>
         <h3>Distributed Real-Time E&#8288;-&#8288;Commerce Platform</h3>
         <p class="meta">University project, 2026, team of two</p>
@@ -267,61 +273,130 @@
         <ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Redis</li><li>RabbitMQ</li><li>gRPC</li><li>Nginx</li><li>Docker</li></ul>
         <a class="button" href="https://github.com/AhmadKalleh/Distributed_Real_Time_E-Commerce_Platform"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg> View the code</a>
       </div>
-
-      <figure class="replay moving" id="replay" data-phase="before">
-        <h4>What happens when a server stops?</h4>
-        <div class="replay-map">
-          <div class="balancer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#nginx"/></svg> Nginx</div>
-          <div class="wires"><svg viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
-            <path class="wire-1" d="M0 150C55 150 45 44 100 44"/><path class="flow flow-1" d="M0 150C55 150 45 44 100 44"/>
-            <path class="wire-2" d="M0 150H100"/><path class="flow flow-2" d="M0 150H100"/>
-            <path class="wire-3" d="M0 150C55 150 45 256 100 256"/><path class="flow flow-3" d="M0 150C55 150 45 256 100 256"/>
-          </svg></div>
-          <div class="servers">
-            <div class="server" style="--share:34"><p><span>Server 1</span> <strong>34%</strong></p><div class="meter"><span></span></div></div>
-            <div class="server" style="--share:33"><p><span>Server 2<em></em></span> <strong>33%</strong></p><div class="meter"><span></span></div></div>
-            <div class="server" style="--share:33"><p><span>Server 3</span> <strong>33%</strong></p><div class="meter"><span></span></div></div>
-          </div>
+      <figure class="scene" data-scene="system">
+        <h4>What happens when a part stops?</h4>
+        <div class="stage" style="--ratio:1.6" role="img" aria-label="3D drawing: requests pass through Nginx to three servers. The servers use Redis, a MySQL primary and replica, RabbitMQ and an inventory service.">
+          <img class="still" src="assets/scenes/system-0.webp" width="1000" height="625" alt="" loading="lazy" decoding="async">
+          <span class="mark" data-mark="requests" style="left:10.2%;top:10.7%">Requests</span>
+          <span class="mark" data-mark="nginx" style="left:20.8%;top:16.8%">Nginx</span>
+          <span class="mark" data-mark="server1" style="left:31.3%;top:37.4%"><span>Server</span> 1 <b data-values="34%;50%;39%;">34%</b></span>
+          <span class="mark" data-mark="server2" style="left:44.2%;top:25.6%"><span>Server</span> 2 <b data-values="33%;stopped;21%;">33%</b></span>
+          <span class="mark" data-mark="server3" style="left:57%;top:13.7%"><span>Server</span> 3 <b data-values="33%;50%;40%;">33%</b></span>
+          <span class="mark" data-mark="redis" style="left:42.2%;top:89.1%">Redis</span>
+          <span class="mark" data-mark="primary" style="left:60%;top:82.9%">MySQL</span>
+          <span class="mark" data-mark="rabbit" style="left:77%;top:67.2%">RabbitMQ <b data-values=";;;stopped"></b></span>
+          <span class="mark" data-mark="inventory" style="left:86.5%;top:29.2%">Inventory</span>
         </div>
-        <button class="button primary" type="button">Stop server 2</button>
-        <p class="replay-status" aria-live="polite">All three servers are running. Nginx gives each one about a third of the requests.</p>
-        <figcaption>Replay of a k6 load test on my local machine, one of three API replicas stopped. University project, team of two.</figcaption>
+        <div class="steps" role="group" aria-label="Steps"><button class="step" type="button" aria-pressed="true">All running</button><button class="step" type="button" aria-pressed="false">Server 2 stops</button><button class="step" type="button" aria-pressed="false">Server 2 returns</button><button class="step" type="button" aria-pressed="false">RabbitMQ stops</button></div>
+        <div class="step-texts">
+          <p class="on"><b>All running:</b> Nginx sends each request to the server with the fewest open connections, so each one gets about a third.</p>
+          <p><b>Server 2 stops:</b> Nginx sends its requests to servers 1 and 3, and none of them fail.</p>
+          <p><b>Server 2 returns:</b> It takes a smaller share, 21%, because its container needed time to boot.</p>
+          <p><b>RabbitMQ stops:</b> Messages that cannot be sent wait in a MySQL table. When RabbitMQ is back, a relay sends them, oldest first.</p>
+        </div>
+        <figcaption>First three steps: replay of a k6 load test on my local machine, one of three API replicas stopped. University project, team of two.</figcaption>
       </figure>
     </article>
 
-    <div class="filters reveal" role="group" aria-label="Filter projects">
-      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter" type="button" data-filter="api" aria-pressed="false">Laravel APIs</button>
-      <button class="filter" type="button" data-filter="desktop" aria-pressed="false">C# desktop apps</button>
-    </div>
-    <p class="sr-only" id="filter-status" aria-live="polite"></p>
+    <article class="project showcase flip card reveal" id="library" data-kind="api">
+      <div class="showcase-text">
+        <h3>Library Management System</h3>
+        <p class="meta">Volunteer work at SharafAI, 2026</p>
+        <p class="about-project">The backend of a library system: OTP registration, book catalog, borrowing workflow and statistics.</p>
+        <ul class="points">
+          <li>30 REST endpoints, with separate access for readers and admins.</li>
+          <li>Borrowing rules in one place: at most 2 open requests, and no new one while a book is overdue.</li>
+          <li>Queued jobs cancel a request after 12 hours and mark a book overdue after 7 days.</li>
+        </ul>
+        <ul class="tags"><li>Laravel</li><li>MySQL</li><li>REST API</li><li>Sanctum</li><li>Queues</li></ul>
+        <a class="button" href="https://github.com/AhmadKalleh/Library_Management_System"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg> View the code<span class="sr-only"> of the Library Management System</span></a>
+      </div>
+      <figure class="scene" data-scene="library">
+        <h4>Follow a book through a borrow request</h4>
+        <div class="stage" style="--ratio:1.35" role="img" aria-label="3D drawing: a bookshelf, a library desk with 12 dots for 12 hours, and a reader with 7 dots for 7 days. A book moves between them.">
+          <img class="still" src="assets/scenes/library-0.webp" width="1000" height="741" alt="" loading="lazy" decoding="async">
+          <span class="mark" data-mark="shelf" style="left:13.3%;top:18%">Shelf</span>
+          <span class="mark" data-mark="desk" style="left:31.5%;top:76%">Desk, 12 hours</span>
+          <span class="mark" data-mark="reader" style="left:65.5%;top:82.4%">Reader, 7 days</span>
+        </div>
+        <div class="steps" role="group" aria-label="Steps"><button class="step" type="button" aria-pressed="true">Pending</button><button class="step" type="button" aria-pressed="false">Borrowed</button><button class="step" type="button" aria-pressed="false">Returned</button><button class="step" type="button" aria-pressed="false">Overdue</button><button class="step" type="button" aria-pressed="false">Cancelled</button></div>
+        <div class="step-texts">
+          <p class="on"><b>Pending:</b> The reader requested the book. It waits at the desk for up to 12 hours.</p>
+          <p><b>Borrowed:</b> An admin confirmed the pickup. The reader has 7 days to return the book.</p>
+          <p><b>Returned:</b> The book is back on the shelf, and the next reader can request it.</p>
+          <p><b>Overdue:</b> 7 days passed. The reader cannot request another book until this one is back.</p>
+          <p><b>Cancelled:</b> Nobody came in 12 hours. The request is cancelled and the book is free again.</p>
+        </div>
+        <figcaption>These are the five statuses of a borrow request in the database.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project showcase card reveal" id="car-rental" data-kind="api">
+      <div class="showcase-text">
+        <h3>Car Rental Platform</h3>
+        <p class="meta">Team project, 2026</p>
+        <p class="about-project">A Laravel API for a peer-to-peer car rental platform: vehicle listings, search, booking, coupons, notifications and payments (Paymera, test mode).</p>
+        <ul class="points">
+          <li>Separate areas for guests, hosts and admins in one API.</li>
+          <li>Pickup and return are confirmed with a code that expires after 10 minutes.</li>
+          <li>Controllers, services and repositories, each with its own job.</li>
+        </ul>
+        <ul class="tags"><li>Laravel</li><li>REST API</li><li>Pusher</li><li>Redis</li><li>Google sign-in</li></ul>
+        <a class="button" href="https://github.com/AhmadKalleh/Intelligent-Peer-to-Peer-Car-Rental-Platform"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg> View the code<span class="sr-only"> of the Car Rental Platform</span></a>
+      </div>
+      <figure class="scene" data-scene="rental">
+        <h4>Follow one booking</h4>
+        <div class="stage" style="--ratio:1.35" role="img" aria-label="3D drawing: a car next to the house of its host, a road, and the home of the guest. A calendar, a payment card and a code appear as the booking moves on.">
+          <img class="still" src="assets/scenes/rental-0.webp" width="1000" height="741" alt="" loading="lazy" decoding="async">
+          <span class="mark" data-mark="host" style="left:5.5%;top:56.6%">Host</span>
+          <span class="mark" data-mark="guest" style="left:73%;top:82.8%">Guest</span>
+        </div>
+        <div class="steps" role="group" aria-label="Steps"><button class="step" type="button" aria-pressed="true">Pending</button><button class="step" type="button" aria-pressed="false">Confirmed</button><button class="step" type="button" aria-pressed="false">Active</button><button class="step" type="button" aria-pressed="false">Completed</button></div>
+        <div class="step-texts">
+          <p class="on"><b>Pending:</b> The guest books the days and gets a payment link from Paymera (test mode).</p>
+          <p><b>Confirmed:</b> The payment arrived. The days are blocked, and guest and host are notified.</p>
+          <p><b>Active:</b> At pickup the host shows a code of 8 characters. The guest enters it and the trip starts.</p>
+          <p><b>Completed:</b> A second code confirms the return, and the booking is complete.</p>
+        </div>
+        <figcaption>These are four of the statuses of a booking in the database.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project showcase flip card reveal" id="dvld" data-kind="desktop">
+      <div class="showcase-text">
+        <h3>Driving and Vehicle License Department (DVLD)</h3>
+        <p class="meta">Training project, ProgrammingAdvices, 2025</p>
+        <p class="about-project">A 3-tier desktop system: local and international license applications, test appointments, license detention and user management.</p>
+        <ul class="points">
+          <li>40 Windows Forms screens on top of 14 business classes and 15 data access classes.</li>
+          <li>Queries with parameters, written by hand in T-SQL and run through ADO.NET.</li>
+          <li>Renewal, replacement, detention and release of licenses.</li>
+        </ul>
+        <ul class="tags"><li>C#</li><li>.NET Framework</li><li>Windows Forms</li><li>SQL Server</li><li>ADO.NET</li></ul>
+        <a class="button" href="https://github.com/AhmadKalleh/Driving-License-Management"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg> View the code<span class="sr-only"> of the DVLD system</span></a>
+      </div>
+      <figure class="scene" data-scene="tiers">
+        <h4>Issue a license, tier by tier</h4>
+        <div class="stage" style="--ratio:1.2" role="img" aria-label="3D drawing: four levels, one above the other. A window, 14 business classes, 15 data access classes and 14 database tables. A license moves down through them.">
+          <img class="still" src="assets/scenes/tiers-0.webp" width="1000" height="833" alt="" loading="lazy" decoding="async">
+          <span class="mark" data-mark="form" style="left:20.4%;top:29.1%">Windows Forms</span>
+          <span class="mark" data-mark="business" style="left:20.4%;top:45.4%">Business</span>
+          <span class="mark" data-mark="data" style="left:20.4%;top:61.7%">Data access</span>
+          <span class="mark" data-mark="sql" style="left:20.4%;top:78%">SQL Server</span>
+        </div>
+        <div class="steps" role="group" aria-label="Steps"><button class="step" type="button" aria-pressed="true">Form</button><button class="step" type="button" aria-pressed="false">Business</button><button class="step" type="button" aria-pressed="false">Data access</button><button class="step" type="button" aria-pressed="false">Database</button></div>
+        <div class="step-texts">
+          <p class="on"><b>Form:</b> The Issue button fills a <code>clsLicense</code> object and calls its <code>Save()</code> method.</p>
+          <p><b>Business:</b> <code>clsLicense</code> passes the new license to the data access tier.</p>
+          <p><b>Data access:</b> <code>clsLicenseData.AddNewLicense()</code> sends an INSERT with parameters.</p>
+          <p><b>Database:</b> SQL Server adds the row to <code>Licenses</code> and returns its ID. The license is issued.</p>
+        </div>
+        <figcaption>Each block is one class from the code, and each drum is one table. Gold marks the parts that issue a license.</figcaption>
+      </figure>
+    </article>
 
     <div class="projects">
-      <article class="project card reveal" data-kind="api">
-        <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#book"/></svg></span>
-        <h3>Library Management System</h3>
-        <p class="kind">Volunteer work at SharafAI</p>
-        <p class="about-project">The backend of a library system: OTP registration, book catalog, borrowing workflow and statistics.</p>
-        <ul class="tags"><li>Laravel</li><li>MySQL</li><li>REST API</li><li>Sanctum</li></ul>
-        <a class="project-link" href="https://github.com/AhmadKalleh/Library_Management_System">View code<span class="sr-only"> of the Library Management System</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
-      </article>
-      <article class="project card reveal" data-kind="api" style="--i:1">
-        <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#car"/></svg></span>
-        <h3>Car Rental Platform</h3>
-        <p class="kind">Team project</p>
-        <p class="about-project">A Laravel API for a peer-to-peer car rental platform: vehicle listings, search, booking, coupons, notifications and payments (Paymera, test mode).</p>
-        <ul class="tags"><li>Laravel</li><li>REST API</li><li>Pusher</li><li>Redis</li><li>Google sign-in</li></ul>
-        <a class="project-link" href="https://github.com/AhmadKalleh/Intelligent-Peer-to-Peer-Car-Rental-Platform">View code<span class="sr-only"> of the Car Rental Platform</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
-      </article>
-      <article class="project card reveal" data-kind="desktop" style="--i:2">
-        <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#license"/></svg></span>
-        <h3>Driving and Vehicle License Department (DVLD)</h3>
-        <p class="kind">Training project, ProgrammingAdvices</p>
-        <p class="about-project">A 3-tier desktop system: local and international license applications, test appointments, license detention and user management.</p>
-        <ul class="tags"><li>C#</li><li>.NET Framework</li><li>Windows Forms</li><li>SQL Server</li><li>ADO.NET</li></ul>
-        <a class="project-link" href="https://github.com/AhmadKalleh/Driving-License-Management">View code<span class="sr-only"> of the DVLD system</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
-      </article>
-      <article class="project card reveal" data-kind="api">
+      <article class="project small card reveal" id="study-assistant" data-kind="api">
         <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg></span>
         <h3>Study-Assistant Platform (Backend)</h3>
         <p class="kind">Volunteer work at SharafAI, team of five</p>
@@ -329,7 +404,7 @@
         <ul class="tags"><li>Laravel</li><li>Sanctum</li><li>REST API</li><li>Discontinued</li></ul>
         <a class="project-link" href="https://github.com/AhmadKalleh/Arabic-AI-Study-Assistant/tree/develop">View code<span class="sr-only"> of the Study-Assistant Platform</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
       </article>
-      <article class="project card reveal" data-kind="desktop" style="--i:1">
+      <article class="project small card reveal" id="calculator" data-kind="desktop" style="--i:1">
         <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calculator"/></svg></span>
         <h3>Calculator</h3>
         <p class="kind">Windows desktop app</p>
@@ -337,7 +412,7 @@
         <ul class="tags"><li>C#</li><li>.NET Framework</li><li>Windows Forms</li></ul>
         <a class="project-link" href="https://github.com/AhmadKalleh/Calculator-Project">View code<span class="sr-only"> of the Calculator</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
       </article>
-      <article class="project card reveal" data-kind="desktop" style="--i:2">
+      <article class="project small card reveal" id="islamic-app" data-kind="desktop" style="--i:2">
         <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#crescent"/></svg></span>
         <h3>Islamic App</h3>
         <p class="kind">Windows desktop app</p>
@@ -346,37 +421,24 @@
         <a class="project-link" href="https://github.com/AhmadKalleh/Islamic-Project">View code<span class="sr-only"> of the Islamic App</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-out"/></svg></a>
       </article>
     </div>
-  </section>
 
-  <!-- ───────── GitHub (the numbers here are a saved copy; js/github.js refreshes them) ───────── -->
-  <section class="section wrap" id="github" aria-labelledby="github-title">
-    <div class="section-head reveal">
-      <p class="route" aria-hidden="true"><b>GET</b> /github <i>200</i></p>
-      <h2 id="github-title">GitHub activity</h2>
-    </div>
-    <div class="github">
-      <article class="card reveal">
-        <h3>Main language of each repository</h3>
+    <!-- The numbers here are a saved copy; js/github.js refreshes them. -->
+    <aside class="github card reveal" id="github" aria-labelledby="github-title">
+      <div>
+        <h3 id="github-title">All the code is on GitHub</h3>
+        <p class="github-numbers"><strong id="gh-repos">15</strong> public repositories, last push on <strong id="gh-push">26 Dec 2026</strong>.</p>
+        <a class="button" href="https://github.com/AhmadKalleh"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg> Open my GitHub profile</a>
+      </div>
+      <div>
+        <p class="github-label">Main language of each repository</p>
         <div class="language-bar" aria-hidden="true"><span style="--n:6;--c:#8f9bea"></span><span style="--n:6;--c:#43e0a4"></span><span style="--n:1;--c:#f5c65d"></span></div>
         <ul class="languages">
           <li style="--c:#8f9bea">PHP <span>6 repositories</span></li>
           <li style="--c:#43e0a4">C# <span>6 repositories</span></li>
           <li style="--c:#f5c65d">C++ <span>1 repository</span></li>
         </ul>
-        <p class="note">This website is not counted.</p>
-        <div><a class="button" href="https://github.com/AhmadKalleh"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg> Open my GitHub profile</a></div>
-      </article>
-      <article class="card reveal" style="--i:1">
-        <h3>Snapshot</h3>
-        <dl class="numbers">
-          <div><dt>Public repositories</dt><dd id="gh-repos">15</dd></div>
-          <div><dt>Main languages</dt><dd id="gh-languages">3</dd></div>
-          <div><dt>Last push</dt><dd id="gh-push">26 Dec 2026</dd></div>
-          <div><dt>On GitHub since</dt><dd>2024</dd></div>
-        </dl>
-        <p class="note" id="gh-note">Saved on 26 Dec 2026.</p>
-      </article>
-    </div>
+      </div>
+    </aside>
   </section>
 
   <!-- ───────── Contact ───────── -->
