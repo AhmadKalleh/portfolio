@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-scenes",
+  "description": "Builds the 3D project scenes. Visitors never load this folder.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "stills": "node stills.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}
