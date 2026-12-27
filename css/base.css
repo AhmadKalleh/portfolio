@@ -54,6 +54,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--surface);
 }
+/* A line in the colour of the card is drawn along its top edge while the pointer rests on it. */
+.card, .stats a { --line: var(--fill); overflow: clip; }
+.card::after, .stats a::after {
+  content: ''; position: absolute; inset: 0 0 auto; height: 3px;
+  background: var(--line); transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 450ms var(--smooth); pointer-events: none;
+}
+@media (hover: hover) { .card:hover::after, .stats a:hover::after { transform: none; } }
+.card:focus-within::after, a.card:focus-visible::after, .stats a:focus-visible::after { transform: none; }
+.stats.card::after { content: none; }
+
 /* A soft light that follows the pointer (main.js sets --mx and --my). Touch screens skip it. */
 @media (hover: hover) {
   .card::before {
