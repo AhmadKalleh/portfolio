@@ -109,21 +109,16 @@ html:not(.js) .tool { display: none; }
 .facts dd a:hover { color: var(--accent); }
 
 /* ───────── Skills ───────── */
-.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
-.skill { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.6vw, 2rem); }
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+.skill { padding: clamp(1.4rem, 2.2vw, 1.75rem); }
 .skill h3 { display: flex; align-items: center; gap: 0.75rem; }
 .skill h3 .icon { width: 1.5rem; height: 1.5rem; color: var(--accent); }
 .skill > p { margin: 0.5rem 0 1.15rem; color: var(--muted); font-size: 1rem; line-height: 1.55; }
 .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .pills li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-strong); font-size: 0.94rem; font-weight: 600; line-height: 1.4; }
 .pills .icon { width: 1rem; height: 1rem; color: var(--accent-2); }
-.skill h4 { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font: 700 1rem/1.4 var(--font-display); }
-.proof { display: grid; gap: 0.65rem; margin-top: 0.75rem; color: var(--muted); font-size: 1rem; line-height: 1.55; }
-.proof li { position: relative; padding-left: 1.35rem; }
-.proof li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.6rem; height: 2px; border-radius: 1px; background: var(--accent); }
-.proof a { color: var(--accent-2); font-weight: 600; white-space: nowrap; text-decoration-color: var(--border-strong); text-underline-offset: 0.25em; }
-.proof a:hover { text-decoration-color: currentColor; }
-@media (max-width: 860px) { .skills { grid-template-columns: 1fr; } }
+@media (max-width: 1020px) { .skills { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .skills { grid-template-columns: 1fr; } }
 
 /* ───────── Experience ───────── */
 .journey { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
