@@ -22,14 +22,14 @@ a { color: inherit; }
 img, svg { display: block; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 0.5rem; }
-::selection { background: var(--mint); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 0.5rem; }
+::selection { background: var(--accent); color: var(--on-accent); }
 
 .wrap { width: min(100% - 2 * var(--edge), var(--width)); margin-inline: auto; }
 .icon { width: 1.2em; height: 1.2em; flex: none; }
 .mono { font-family: var(--font-mono); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: fixed; left: 1rem; top: -5rem; z-index: 60; padding: 0.7rem 1.1rem; background: var(--mint); color: var(--on-accent); border-radius: var(--radius-small); font-weight: 700; }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 60; padding: 0.7rem 1.1rem; background: var(--accent); color: var(--on-accent); border-radius: var(--radius-small); font-weight: 700; }
 .skip:focus { top: 1rem; }
 
 /* ───────── Buttons ───────── */
@@ -41,12 +41,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-weight: 700; line-height: 1.2; text-decoration: none;
   transition: transform var(--fast) var(--smooth), background-color var(--fast), border-color var(--fast), box-shadow 300ms;
 }
-.button:hover { transform: translateY(-2px); background: var(--surface-strong); border-color: var(--mint); }
+.button:hover { transform: translateY(-2px); background: var(--surface-strong); border-color: var(--accent); }
 .button:active { transform: translateY(0) scale(0.98); }
 .button .icon { transition: transform 300ms var(--smooth); }
 .button:hover .icon-move { transform: translateX(4px); }
-.button.primary { border-color: transparent; background: var(--fill); color: var(--on-accent); box-shadow: 0 12px 30px -14px rgba(67, 224, 164, 0.65); }
-.button.primary:hover { background: var(--fill); box-shadow: 0 18px 38px -14px rgba(67, 224, 164, 0.85); }
+.button.primary { border-color: transparent; background: var(--fill); color: var(--on-accent); box-shadow: 0 12px 30px -14px var(--fill-glow); }
+.button.primary:hover { background: var(--fill); box-shadow: 0 18px 38px -12px var(--fill-glow); }
 
 /* ───────── Cards and tags ───────── */
 .card {

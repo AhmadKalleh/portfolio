@@ -31,12 +31,18 @@
 
   --text: #eef8f3;
   --muted: #a7bfb6;
-  --mint: #43e0a4;
-  --gold: #f5c65d;
+  --accent: #43e0a4;
+  --accent-2: #f5c65d;
   --fault: #ff8585;
   --on-accent: #04150f;
+  /* One colour for each group of projects and languages. */
+  --tone-1: #43e0a4;
+  --tone-2: #f5c65d;
+  --tone-3: #8f9bea;
+  --tone-4: #ff9a76;
 
   --fill: linear-gradient(100deg, #43e0a4, #f5c65d);
+  --fill-glow: rgba(67, 224, 164, 0.7);
   --text-fill: linear-gradient(100deg, #43e0a4 10%, #f5c65d 90%);
 
   --orb-1: rgba(22, 150, 108, 0.4);
@@ -73,9 +79,13 @@
 
   --text: #0a211a;
   --muted: #48625a;
-  --mint: #08704f;
-  --gold: #875700;
+  --accent: #08704f;
+  --accent-2: #875700;
   --fault: #b4232f;
+  --tone-1: #08704f;
+  --tone-2: #875700;
+  --tone-3: #4a55b8;
+  --tone-4: #a8431b;
 
   --text-fill: linear-gradient(100deg, #08704f 10%, #9a6400 90%);
 

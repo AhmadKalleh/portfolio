@@ -3,7 +3,7 @@
 
 const API = 'https://api.github.com/users/AhmadKalleh/repos?per_page=100';
 const THIS_SITE = 'portfolio';
-const COLORS = ['#8f9bea', '#43e0a4', '#f5c65d', '#ff9a76', '#5cc8e8', '#d58be0'];
+const TONES = { PHP: 3, 'C#': 1, 'C++': 2 }; // --tone-1 to --tone-4 in css/tokens.css
 
 async function loadRepositories() {
   const answer = await fetch(API, { headers: { Accept: 'application/vnd.github+json' } });
@@ -21,15 +21,15 @@ function countLanguages(repositories) {
 
 function show(section, repositories) {
   const languages = countLanguages(repositories);
-  const paint = (element, i) => { element.style.setProperty('--c', COLORS[i % COLORS.length]); return element; };
+  const paint = (element, name) => { element.style.setProperty('--c', `var(--tone-${TONES[name] ?? 4})`); return element; };
 
-  section.querySelector('.language-bar').replaceChildren(...languages.map(([, count], i) => {
-    const part = paint(document.createElement('span'), i);
+  section.querySelector('.language-bar').replaceChildren(...languages.map(([name, count]) => {
+    const part = paint(document.createElement('span'), name);
     part.style.setProperty('--n', count);
     return part;
   }));
-  section.querySelector('.languages').replaceChildren(...languages.map(([name, count], i) => {
-    const row = paint(document.createElement('li'), i);
+  section.querySelector('.languages').replaceChildren(...languages.map(([name, count]) => {
+    const row = paint(document.createElement('li'), name);
     const amount = document.createElement('span');
     amount.textContent = count === 1 ? '1 repository' : `${count} repositories`;
     row.append(`${name} `, amount);
