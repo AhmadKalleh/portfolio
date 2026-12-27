@@ -18,38 +18,38 @@
   font-display: swap;
 }
 
-/* Every colour, size and speed of the site is defined here once. */
+/* Every colour, size and speed of the site is defined here once.
+   Identity: deep navy ground, amber for the main action, sky blue beside it. */
 :root {
   color-scheme: dark;
 
-  --bg: #06110e;
-  --panel: #0b1a16;
-  --surface: rgba(172, 255, 219, 0.045);
-  --surface-strong: rgba(172, 255, 219, 0.085);
-  --border: rgba(172, 255, 219, 0.12);
-  --border-strong: rgba(172, 255, 219, 0.28);
+  --bg: #08111d;
+  --panel: #0d1b2a;
+  --surface: rgba(160, 205, 255, 0.05);
+  --surface-strong: rgba(160, 205, 255, 0.09);
+  --border: rgba(160, 205, 255, 0.13);
+  --border-strong: rgba(160, 205, 255, 0.3);
 
-  --text: #eef8f3;
-  --muted: #a7bfb6;
-  --accent: #43e0a4;
-  --accent-2: #f5c65d;
-  --fault: #ff8585;
-  --on-accent: #04150f;
+  --text: #eff4fa;
+  --muted: #a6b6ca;
+  --accent: #f7b23b;
+  --accent-2: #88c4eb;
+  --on-accent: #1a1002;
   /* One colour for each group of projects and languages. */
-  --tone-1: #43e0a4;
-  --tone-2: #f5c65d;
-  --tone-3: #8f9bea;
-  --tone-4: #ff9a76;
+  --tone-1: #f7b23b;
+  --tone-2: #88c4eb;
+  --tone-3: #beb4f8;
+  --tone-4: #ffa488;
 
-  --fill: linear-gradient(100deg, #43e0a4, #f5c65d);
-  --fill-glow: rgba(67, 224, 164, 0.7);
-  --text-fill: linear-gradient(100deg, #43e0a4 10%, #f5c65d 90%);
+  --fill: linear-gradient(100deg, #f0a500, #ffd27d);
+  --fill-glow: rgba(240, 165, 0, 0.6);
+  --text-fill: linear-gradient(100deg, #ffd890 5%, #f0a500 95%);
 
-  --orb-1: rgba(22, 150, 108, 0.4);
-  --orb-2: rgba(180, 122, 22, 0.28);
-  --orb-3: rgba(14, 116, 124, 0.42);
-  --grid-line: rgba(172, 255, 219, 0.035);
-  --glow: rgba(67, 224, 164, 0.15);
+  --orb-1: rgba(30, 88, 158, 0.4);
+  --orb-2: rgba(196, 124, 12, 0.24);
+  --orb-3: rgba(46, 96, 150, 0.3);
+  --grid-line: rgba(160, 205, 255, 0.035);
+  --glow: rgba(247, 178, 59, 0.14);
   --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.75);
 
   --font-display: 'Red Hat Display', system-ui, sans-serif;
@@ -67,32 +67,32 @@
   --slow: 700ms;
 }
 
+/* On a light page amber text is hard to read, so navy blue leads and amber stays on the buttons. */
 [data-theme='light'] {
   color-scheme: light;
 
-  --bg: #f2f8f5;
+  --bg: #f3f7fb;
   --panel: #ffffff;
   --surface: rgba(255, 255, 255, 0.76);
-  --surface-strong: rgba(10, 84, 62, 0.08);
-  --border: rgba(10, 70, 52, 0.14);
-  --border-strong: rgba(10, 70, 52, 0.34);
+  --surface-strong: rgba(13, 52, 92, 0.08);
+  --border: rgba(13, 52, 92, 0.15);
+  --border-strong: rgba(13, 52, 92, 0.36);
 
-  --text: #0a211a;
-  --muted: #48625a;
-  --accent: #08704f;
-  --accent-2: #875700;
-  --fault: #b4232f;
-  --tone-1: #08704f;
-  --tone-2: #875700;
-  --tone-3: #4a55b8;
+  --text: #0d1b2a;
+  --muted: #46596e;
+  --accent: #1a5a86;
+  --accent-2: #7f4d00;
+  --tone-1: #7f4d00;
+  --tone-2: #1a5a86;
+  --tone-3: #5a4bb0;
   --tone-4: #a8431b;
 
-  --text-fill: linear-gradient(100deg, #08704f 10%, #9a6400 90%);
+  --text-fill: linear-gradient(100deg, #10375c 10%, #1f6ea6 90%);
 
-  --orb-1: rgba(67, 224, 164, 0.34);
-  --orb-2: rgba(245, 198, 93, 0.32);
-  --orb-3: rgba(86, 200, 205, 0.26);
-  --grid-line: rgba(10, 70, 52, 0.045);
-  --glow: rgba(67, 224, 164, 0.24);
-  --shadow: 0 24px 50px -32px rgba(10, 70, 52, 0.45);
+  --orb-1: rgba(95, 168, 211, 0.34);
+  --orb-2: rgba(240, 165, 0, 0.24);
+  --orb-3: rgba(120, 160, 215, 0.26);
+  --grid-line: rgba(13, 52, 92, 0.045);
+  --glow: rgba(95, 168, 211, 0.24);
+  --shadow: 0 24px 50px -32px rgba(13, 52, 92, 0.45);
 }
